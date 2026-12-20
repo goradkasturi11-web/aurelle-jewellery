@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aurelle Fine Jewellery</title>
+<meta name="claude:search" content="Aurelle is a luxury jewellery storefront concept in lavender, lilac and champagne gold. Browse collections, bestsellers, new arrivals, testimonials and a newsletter sign-up. Animated, editorial design similar to a high-end fine jewellery brand site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2fc;--bg2:#ece4f8;--card:rgba(255,255,255,.62);--ink:#2c1d4a;--mute:#6c5f86;--lilac:#b9a3e3;--deep:#4b2e83;--gold:#c8a56a;--line:rgba(75,46,131,.14);--glass:rgba(255,255,255,.55);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1230;--bg2:#241a40;--card:rgba(255,255,255,.07);--ink:#f1eaff;--mute:#b9aed3;--lilac:#8f78c9;--deep:#d9c8ff;--line:rgba(217,200,255,.16);--glass:rgba(40,28,70,.6);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1230;--bg2:#241a40;--card:rgba(255,255,255,.07);--ink:#f1eaff;--mute:#b9aed3;--lilac:#8f78c9;--deep:#d9c8ff;--line:rgba(217,200,255,.16);--glass:rgba(40,28,70,.6);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.7 Jost,sans-serif;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",serif;font-weight:500;line-height:1.05}
+h2{font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+section{padding:clamp(70px,10vw,130px) clamp(20px,6vw,90px)}
+.wrap{max-width:1240px;margin:auto}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.head p{max-width:380px;color:var(--mute)}
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .9s .2s,visibility 1.1s}
+#loader.done{opacity:0;visibility:hidden}
+#loader svg{width:84px;animation:pulse 1.6s ease-in-out infinite}
+#loader span{display:block;text-align:center;font:italic 1.4rem "Cormorant Garamond";letter-spacing:.3em;margin-top:14px;color:var(--deep)}
+@keyframes pulse{50%{transform:scale(1.12) rotate(4deg);filter:drop-shadow(0 0 18px var(--lilac))}}
+/* nav */
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,5vw,70px);transition:background .4s,padding .4s,box-shadow .4s}
+nav.s{background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding-top:12px;padding-bottom:12px;box-shadow:0 1px 0 var(--line)}
+.logo{font:600 1.7rem "Cormorant Garamond";letter-spacing:.18em;display:flex;gap:10px;align-items:center}
+.logo svg{width:26px;height:26px}
+.links{display:flex;gap:30px;font-size:.92rem}
+.links a{position:relative;padding:4px 0}
+.links a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.links a:hover:after{transform:scaleX(1);transform-origin:left}
+.icons{display:flex;gap:18px}.icons button{transition:transform .3s,color .3s}.icons button:hover{transform:translateY(-2px);color:var(--gold)}
+@media(max-width:860px){.links{display:none}}
+/* hero */
+.hero{min-height:100vh;position:relative;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:30px;padding-top:140px;background:radial-gradient(900px 600px at 80% 30%,var(--bg2),transparent),radial-gradient(600px 500px at 0% 100%,rgba(185,163,227,.35),transparent);overflow:hidden}
+.hero h1{font-size:clamp(3.2rem,7.4vw,6.6rem);font-style:italic;color:var(--deep)}
+.hero p.sub{font-size:1.15rem;color:var(--mute);margin:24px 0 38px;max-width:420px}
+.btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn{padding:16px 34px;border-radius:99px;font-weight:400;letter-spacing:.04em;transition:all .5s;position:relative;overflow:hidden}
+.btn.p{background:linear-gradient(110deg,var(--deep),#7a52c7,var(--gold));background-size:220% 100%;color:#fff;box-shadow:0 12px 30px rgba(75,46,131,.3)}
+.btn.p:hover{background-position:100% 0;transform:translateY(-3px)}
+.btn.g{border:1px solid var(--deep);color:var(--deep)}.btn.g:hover{background:var(--deep);color:var(--bg)}
+.stage{position:relative;height:min(70vh,640px)}
+.plinth{position:absolute;left:50%;bottom:4%;width:min(440px,80%);height:90px;transform:translateX(-50%);border-radius:50%;background:linear-gradient(#fff,#ddd2f0);box-shadow:0 0 0 6px rgba(200,165,106,.5),0 40px 60px rgba(75,46,131,.25)}
+.fl{position:absolute;animation:float 7s ease-in-out infinite;filter:drop-shadow(0 20px 24px rgba(75,46,131,.28))}
+.fl.a{left:22%;top:22%;width:56%;animation-delay:-1s}.fl.b{right:2%;top:2%;width:26%;animation-delay:-3s}.fl.c{left:0;bottom:16%;width:24%;animation-delay:-5s}
+@keyframes float{50%{transform:translateY(-18px) rotate(2deg)}}
+.sp{position:absolute;width:18px;height:18px;background:radial-gradient(circle,#fff 0 20%,transparent 21%),conic-gradient(from 45deg,transparent 80%,var(--gold) 0);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);background:var(--gold);animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:120px}.stage{height:420px}}
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+/* collections */
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.col{position:relative;aspect-ratio:3/4.3;border-radius:200px 200px 24px 24px;overflow:hidden;display:block;background:var(--bg2)}
+.col:nth-child(even){border-radius:24px 24px 200px 200px;margin-top:40px}
+.col .art{position:absolute;inset:0;display:grid;place-items:center;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.col:hover .art{transform:scale(1.14)}
+.col .art svg{width:54%}
+.col .cap{position:absolute;left:14px;right:14px;bottom:14px;padding:16px 20px;border-radius:18px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;justify-content:space-between;align-items:center;font:500 1.35rem "Cormorant Garamond"}
+.col:nth-child(even) .cap{bottom:auto;top:14px}
+@media(max-width:900px){.cols{grid-template-columns:1fr 1fr}}
+/* products */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:14px;transition:transform .6s,box-shadow .6s}
+.pc:hover{transform:translateY(-8px);box-shadow:0 30px 50px rgba(75,46,131,.16)}
+.pi{position:relative;aspect-ratio:1;border-radius:18px;background:radial-gradient(circle at 50% 40%,#fff,var(--bg2));overflow:hidden;display:grid;place-items:center}
+.pi svg.art{width:56%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}.pc:hover .pi svg.art{transform:scale(1.15) rotate(-3deg)}
+.heart{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:var(--glass);display:grid;place-items:center;transition:transform .3s,color .3s}
+.heart:hover{transform:scale(1.15);color:#c2417f}.heart.on{color:#c2417f}.heart.on svg{fill:currentColor}
+.qv{position:absolute;left:12px;right:12px;bottom:12px;padding:11px;border-radius:99px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:.88rem;transform:translateY(70px);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .qv,.pc:focus-within .qv{transform:none}
+.pm{padding:16px 8px 6px}.pm h3{font-size:1.4rem}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.stars{color:var(--gold);letter-spacing:2px;font-size:.9rem}
+.bag{margin-top:14px;width:100%;padding:12px;border-radius:99px;border:1px solid var(--line);transition:all .4s}.bag:hover{background:var(--deep);color:var(--bg)}
+/* story */
+.story{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.sv{position:relative;aspect-ratio:4/5;border-radius:300px 300px 28px 28px;background:linear-gradient(160deg,#d9c8f5,#fff 60%,#eadcc0);display:grid;place-items:center;overflow:hidden}
+.sv svg{width:60%}
+.sv .tag{position:absolute;right:-6px;bottom:30px;padding:18px 24px;border-radius:20px 0 0 20px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:italic 1.3rem "Cormorant Garamond"}
+.story p{color:var(--mute);margin:22px 0;max-width:480px}
+.vals{display:flex;gap:30px;flex-wrap:wrap;margin-top:30px}.vals div{border-left:1px solid var(--gold);padding-left:14px}.vals b{display:block;font:500 1.5rem "Cormorant Garamond";color:var(--deep)}
+@media(max-width:860px){.sg{grid-template-columns:1fr}}
+/* new */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:18px}
+.bn{border-radius:26px;position:relative;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,var(--bg2),#fff3)}
+.bn.w{grid-column:span 2}.bn.t{grid-row:span 2}
+.bn svg.art{width:34%;max-height:70%;transition:transform 1s}.bn.t svg.art{width:50%}.bn:hover svg.art{transform:scale(1.2) rotate(4deg)}
+.bn span{position:absolute;left:18px;bottom:16px;font:500 1.25rem "Cormorant Garamond";padding:6px 16px;border-radius:99px;background:var(--glass)}
+.bn em{position:absolute;top:16px;left:18px;font-size:.78rem;padding:4px 12px;border-radius:99px;background:var(--gold);color:#fff;font-style:normal}
+@media(max-width:800px){.bento{grid-template-columns:1fr 1fr}}
+/* promo */
+.promo{margin:0 clamp(12px,3vw,40px);border-radius:40px;padding:clamp(90px,14vw,190px) 24px;text-align:center;color:#fff;position:relative;overflow:hidden;background:radial-gradient(500px 300px at 20% 20%,rgba(200,165,106,.5),transparent),linear-gradient(120deg,#3b2370,#6a45b5 60%,#a88be0)}
+.promo h2{font-style:italic;font-size:clamp(2.6rem,7vw,5.6rem);max-width:900px;margin:0 auto 34px}
+.promo .btn{background:#fff;color:var(--deep)}.promo .btn:hover{background:var(--gold);color:#fff;transform:translateY(-3px)}
+.promo .gem{position:absolute;opacity:.16;width:340px;animation:float 9s ease-in-out infinite}
+/* testimonials */
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}@media(max-width:900px){.tg{grid-template-columns:1fr}}
+.tc{padding:34px;border-radius:26px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px);transition:transform .6s}
+.tc:hover{transform:translateY(-6px)}
+.tc q{display:block;font:italic 1.45rem/1.35 "Cormorant Garamond";margin:14px 0 22px;quotes:none}
+.tc small{color:var(--mute)}
+/* news */
+.nl{text-align:center;background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.nl form{display:flex;max-width:520px;margin:34px auto 0;padding:7px;border-radius:99px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nl input{flex:1;min-width:0;border:0;background:none;padding:0 20px;font:inherit;color:var(--ink);outline:0}
+/* footer */
+footer{padding:80px clamp(20px,6vw,90px) 30px;background:var(--deep);color:#efe8fb}
+:root[data-theme="dark"] footer{background:#0f0a20}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) footer{background:#0f0a20}}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px;max-width:1240px;margin:auto}
+@media(max-width:860px){.fg{grid-template-columns:1fr 1fr}}
+footer h4{font:500 1.3rem "Cormorant Garamond";margin-bottom:14px;color:var(--gold)}
+footer li{list-style:none;margin:8px 0;opacity:.8;transition:opacity .3s,transform .3s}footer li:hover{opacity:1;transform:translateX(4px)}
+footer ul{padding:0}
+.soc,.pay{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.soc a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;transition:background .3s}.soc a:hover{background:var(--gold)}
+.pay span{padding:5px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);font-size:.78rem}
+.cp{max-width:1240px;margin:50px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);font-size:.85rem;opacity:.7;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<!-- shared jewellery art -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfae"/><stop offset=".5" stop-color="#c8a56a"/><stop offset="1" stop-color="#9c7a3c"/></linearGradient>
+<linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#e5dcfa"/><stop offset="1" stop-color="#bda8ec"/></linearGradient>
+</defs>
+<symbol id="gem" viewBox="0 0 100 100"><path d="M22 20h56l16 22-44 50L6 42z" fill="url(#d)" stroke="#9f86d6" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 42h88M34 20l-10 22 26 50 26-50-10-22M22 20l12 22h32l12-22M50 92 34 42M50 92l16-50" fill="none" stroke="#9f86d6" stroke-width="1" opacity=".7"/></symbol>
+<symbol id="ring" viewBox="0 0 100 100"><circle cx="50" cy="64" r="26" fill="none" stroke="url(#g)" stroke-width="7"/><circle cx="50" cy="64" r="21" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/><path d="M38 24h24l8 11-20 22-20-22z" fill="url(#d)" stroke="#9f86d6" stroke-width="1.3" stroke-linejoin="round"/><path d="M30 35h40M44 24l-4 11 10 22 10-22-4-11" fill="none" stroke="#9f86d6" stroke-width=".8"/></symbol>
+<symbol id="neck" viewBox="0 0 100 100"><path d="M8 6C14 60 86 60 92 6" fill="none" stroke="url(#g)" stroke-width="2.4" stroke-dasharray="1 3.4" stroke-linecap="round"/><path d="M8 6C14 60 86 60 92 6" fill="none" stroke="url(#g)" stroke-width=".8"/><circle cx="50" cy="49" r="3.4" fill="none" stroke="url(#g)" stroke-width="1.6"/><path d="M50 54c10 14 18 22 18 30a18 18 0 0 1-36 0c0-8 8-16 18-30z" fill="url(#g)"/><path d="M50 61c7 10 13 17 13 23a13 13 0 0 1-26 0c0-6 6-13 13-23z" fill="url(#d)" stroke="#9f86d6" stroke-width="1"/></symbol>
+<symbol id="ear" viewBox="0 0 100 100"><g id="e1"><circle cx="30" cy="14" r="6" fill="none" stroke="url(#g)" stroke-width="2.4"/><path d="M30 21v8" stroke="url(#g)" stroke-width="2.4"/><path d="M30 30c9 12 15 18 15 28a15 15 0 0 1-30 0c0-10 6-16 15-28z" fill="url(#g)"/><path d="M30 38c6 9 10 14 10 20a10 10 0 0 1-20 0c0-6 4-11 10-20z" fill="url(#d)" stroke="#9f86d6" stroke-width="1"/></g><use href="#e1" x="42" y="6"/></symbol>
+<symbol id="brace" viewBox="0 0 100 100"><ellipse cx="50" cy="54" rx="38" ry="26" fill="none" stroke="url(#g)" stroke-width="5"/><ellipse cx="50" cy="54" rx="38" ry="26" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1"/><g fill="url(#d)" stroke="#9f86d6" stroke-width="1"><circle cx="50" cy="28" r="6"/><circle cx="19" cy="40" r="4.5"/><circle cx="81" cy="40" r="4.5"/><circle cx="19" cy="68" r="4"/><circle cx="81" cy="68" r="4"/><circle cx="50" cy="80" r="5"/></g></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.6h7.6z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<div id="loader"><div><svg viewBox="0 0 100 100"><use href="#gem"/></svg><span>AURELLE</span></div></div>
+
+<nav id="nav">
+<a class="logo" href="#top"><svg viewBox="0 0 100 100"><use href="#gem"/></svg>AURELLE</a>
+<div class="links"><a href="#top">Home</a><a href="#collections">Collections</a><a href="#best">Rings</a><a href="#best">Necklaces</a><a href="#best">Earrings</a><a href="#best">Bracelets</a></div>
+<div class="icons">
+<button aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+<button aria-label="Account"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg></button>
+<button aria-label="Wishlist"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button>
+<button aria-label="Shopping bag"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg></button>
+</div></nav>
+
+<section class="hero" id="top">
+<div>
+<h1 class="rv">Elegance That Lasts Forever</h1>
+<p class="sub rv d1">Discover the Art of Fine Jewellery.</p>
+<div class="btns rv d2"><a class="btn p" href="#collections">Explore Collection</a><a class="btn g" href="#story">Discover More</a></div>
+</div>
+<div class="stage rv d2">
+<div class="plinth"></div>
+<svg class="fl a" data-p=".05" viewBox="0 0 100 100"><use href="#ring"/></svg>
+<svg class="fl b" data-p=".12" viewBox="0 0 100 100"><use href="#ear"/></svg>
+<svg class="fl c" data-p=".2" viewBox="0 0 100 100"><use href="#gem"/></svg>
+<i class="sp" style="left:18%;top:12%"></i><i class="sp" style="right:22%;top:40%;animation-delay:-1s"></i><i class="sp" style="left:60%;top:8%;animation-delay:-2s;width:12px;height:12px"></i><i class="sp" style="left:8%;top:55%;animation-delay:-1.5s;width:12px;height:12px"></i>
+</div>
+</section>
+
+<section id="collections"><div class="wrap">
+<div class="head"><h2 class="rv">Featured collections</h2><p class="rv d1">Four ways into the house of Aurelle, each cut, set and polished by hand.</p></div>
+<div class="cols">
+<a href="#best" class="col rv" style="background:linear-gradient(#e7dcfa,#fff)"><div class="art"><svg viewBox="0 0 100 100"><use href="#gem"/></svg></div><div class="cap">Diamond Collection<span>›</span></div></a>
+<a href="#best" class="col rv d1" style="background:linear-gradient(#f4e8cc,#fff)"><div class="art"><svg viewBox="0 0 100 100"><use href="#brace"/></svg></div><div class="cap">Gold Essentials<span>›</span></div></a>
+<a href="#best" class="col rv d2" style="background:linear-gradient(#dccdf6,#fff)"><div class="art"><svg viewBox="0 0 100 100"><use href="#ear"/></svg></div><div class="cap">Everyday Elegance<span>›</span></div></a>
+<a href="#best" class="col rv d3" style="background:linear-gradient(#efe4fb,#fbf3df)"><div class="art"><svg viewBox="0 0 100 100"><use href="#ring"/></svg></div><div class="cap">Bridal Collection<span>›</span></div></a>
+</div></div></section>
+
+<section id="best" style="background:linear-gradient(var(--bg),var(--bg2))"><div class="wrap">
+<div class="head"><h2 class="rv">Bestselling jewellery</h2><p class="rv d1">The pieces our customers return to, again and again.</p></div>
+<div class="grid" id="products"></div>
+</div></section>
+
+<section class="story" id="story"><div class="wrap sg">
+<div class="sv rv"><svg viewBox="0 0 100 100" data-p="-.04"><use href="#neck"/></svg><div class="tag">Hand set in 18k gold</div></div>
+<div>
+<h2 class="rv">Crafted to Make Every Moment Special</h2>
+<p class="rv d1">Every Aurelle piece begins at a bench, where a goldsmith shapes it by hand and sets each stone under magnification. We use ethically sourced diamonds and recycled 18k gold, and we design for the long run: pieces that look as right on your tenth anniversary as on your first.</p>
+<div class="vals rv d2"><div><b>Handcrafted</b>in small batches</div><div><b>Certified</b>diamonds and gems</div><div><b>Lifetime</b>care and resizing</div></div>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="head"><h2 class="rv">New arrivals</h2><p class="rv d1">Fresh from the atelier this season.</p></div>
+<div class="bento">
+<div class="bn t rv" style="background:linear-gradient(160deg,#dccbf7,#fff)"><em>New</em><svg class="art" viewBox="0 0 100 100"><use href="#neck"/></svg><span>Lumière Drop Necklace</span></div>
+<div class="bn rv d1"><em>New</em><svg class="art" viewBox="0 0 100 100"><use href="#ring"/></svg><span>Opale Ring</span></div>
+<div class="bn rv d2" style="background:linear-gradient(145deg,#f6ebd0,#fff)"><svg class="art" viewBox="0 0 100 100"><use href="#ear"/></svg><span>Soleil Drops</span></div>
+<div class="bn w rv d1" style="background:linear-gradient(120deg,#fff,#e4d8f8)"><em>New</em><svg class="art" viewBox="0 0 100 100"><use href="#brace"/></svg><span>Halo Tennis Bracelet</span></div>
+</div></div></section>
+
+<div class="promo rv">
+<svg class="gem" style="left:-60px;top:-40px" viewBox="0 0 100 100"><use href="#gem"/></svg><svg class="gem" style="right:-50px;bottom:-60px;animation-delay:-4s" viewBox="0 0 100 100"><use href="#gem"/></svg>
+<h2>Timeless Beauty. Unforgettable Moments.</h2><a class="btn" href="#best">Shop Now</a>
+</div>
+
+<section><div class="wrap">
+<div class="head"><h2 class="rv">Words from our customers</h2></div>
+<div class="tg">
+<div class="tc rv"><span class="stars">★★★★★</span><q>The ring arrived in a lilac velvet box and sparkled even more in person. I proposed that night.</q><small>Ananya R., Pune</small></div>
+<div class="tc rv d1"><span class="stars">★★★★★</span><q>I wear the gold bracelet every day. It still looks new after a year.</q><small>Meera S., Mumbai</small></div>
+<div class="tc rv d2"><span class="stars">★★★★★</span><q>Careful packaging, quick delivery and a lovely note. A truly special gift.</q><small>Priya K., Bengaluru</small></div>
+</div></div></section>
+
+<section class="nl">
+<h2 class="rv">A Little Sparkle in Your Inbox</h2>
+<p class="rv d1" style="color:var(--mute);margin-top:14px">New designs and private previews, once a month.</p>
+<form class="rv d2" onsubmit="return false"><input type="email" placeholder="Your email address" aria-label="Email address"><button class="btn p">Subscribe</button></form>
+</section>
+
+<footer>
+<div class="fg">
+<div><div class="logo" style="color:#fff"><svg viewBox="0 0 100 100"><use href="#gem"/></svg>AURELLE</div><p style="margin-top:14px;opacity:.75;max-width:300px">Fine jewellery, handcrafted in 18k gold with certified diamonds and gemstones.</p>
+<div class="soc"><a href="#" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a><a href="#" aria-label="Facebook"><svg class="i" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a><a href="#" aria-label="YouTube"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></a></div></div>
+<div><h4>Quick links</h4><ul><li>Collections</li><li>Rings</li><li>Necklaces</li><li>Earrings</li><li>Bracelets</li></ul></div>
+<div><h4>Customer support</h4><ul><li>Shipping and returns</li><li>Ring size guide</li><li>Jewellery care</li><li>Track my order</li></ul></div>
+<div><h4>Contact</h4><ul><li>hello@aurelle.example</li><li>+91 20 5555 0148</li><li>Koregaon Park, Pune</li></ul><div class="pay"><span>Visa</span><span>Mastercard</span><span>UPI</span><span>RuPay</span></div></div>
+</div>
+<div class="cp"><span>© 2026 Aurelle Fine Jewellery. All rights reserved.</span><span>Privacy · Terms</span></div>
+</footer>
+
+<script>
+const P=[["Éclat Solitaire Ring","ring","₹84,000",5],["Lumière Pendant","neck","₹62,500",5],["Soleil Drop Earrings","ear","₹38,900",4],["Halo Tennis Bracelet","brace","₹96,000",5],["Aurora Band Ring","ring","₹46,200",4],["Étoile Necklace","neck","₹71,800",5],["Rosée Studs","ear","₹24,600",5],["Gilded Link Bracelet","brace","₹52,300",4]];
+document.getElementById("products").innerHTML=P.map((p,i)=>`<article class="pc rv d${i%4}"><div class="pi"><svg class="art" viewBox="0 0 100 100"><use href="#${p[1]}"/></svg><button class="heart" aria-label="Add to wishlist"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button><button class="qv">Quick View</button></div><div class="pm"><h3>${p[0]}</h3><div class="row"><span class="stars">${"★".repeat(p[3])}${"☆".repeat(5-p[3])}</span><b style="font-weight:500">${p[2]}</b></div><button class="bag">Add to Bag</button></div></article>`).join("");
+document.querySelectorAll(".heart").forEach(h=>h.onclick=()=>h.classList.toggle("on"));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.15});
+const arm=()=>document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+window.addEventListener("load",()=>{setTimeout(()=>{document.getElementById("loader").classList.add("done");arm()},900)});
+const nav=document.getElementById("nav"),par=[...document.querySelectorAll("[data-p]")];
+addEventListener("scroll",()=>{nav.classList.toggle("s",scrollY>40);par.forEach(el=>el.style.translate=`0 ${scrollY*el.dataset.p*-1}px`)},{passive:true});
+</script>
+</body>
+</html>
